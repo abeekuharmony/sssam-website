@@ -102,17 +102,19 @@ export default function Hero() {
         </Swiper>
       </div>
       {/* Darkening layers so the photos never overpower the text.
+          NOTE: Swiper sets z-index:1 on its container, so these MUST sit at
+          z-[2] to render ABOVE the photos (content is z-10, above these).
           1) an even scrim over the whole image, then
           2) a strong left-to-right gradient over the copy, and
           3) a bottom gradient for the credential strip. */}
-      <div aria-hidden className="absolute inset-0 bg-premium/55" />
+      <div aria-hidden className="absolute inset-0 z-[2] bg-premium/30" />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-premium via-premium/80 to-transparent"
+        className="absolute inset-0 z-[2] bg-gradient-to-r from-premium/70 via-premium/25 to-transparent"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-premium/80 via-transparent to-transparent"
+        className="absolute inset-0 z-[2] bg-gradient-to-t from-premium/70 via-transparent to-transparent"
       />
 
       {/* Content */}
@@ -120,7 +122,7 @@ export default function Hero() {
         variants={group}
         initial="hidden"
         animate="show"
-        className="relative z-10 mx-auto w-full max-w-[1200px] px-6 pb-20 pt-32"
+        className="relative z-10 mx-auto w-full max-w-[1200px] px-6 pb-20 pt-32 [text-shadow:0_1px_18px_rgba(0,0,0,0.55)]"
       >
         {/* Eyebrow */}
         <motion.p
