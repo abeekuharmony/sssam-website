@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { site } from "@/data/site";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
@@ -22,11 +23,13 @@ export default function ContactPage() {
       <div className="mx-auto max-w-[1200px] px-6 pb-24 pt-16 sm:pt-20">
         {/* Intro */}
         <Reveal className="max-w-3xl">
-          <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-crimson">
-            <span className="sssam-diamond" aria-hidden />
-            Contact
+          <p className="text-sm text-muted">
+            <Link href="/" className="transition-colors hover:text-crimson">
+              Home
+            </Link>{" "}
+            / <span className="text-crimson">Contact</span>
           </p>
-          <h1 className="mt-5 text-balance text-4xl font-semibold text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 text-balance text-4xl font-semibold text-ink sm:text-5xl lg:text-6xl">
             Let&rsquo;s build something.
           </h1>
           <span
@@ -49,7 +52,7 @@ export default function ContactPage() {
 
                 <ul className="mt-6 space-y-6">
                   <li>
-                    <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-paper/60">
+                    <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-paper/80">
                       <span className="sssam-diamond scale-75" aria-hidden />
                       Visit
                     </p>
@@ -63,7 +66,7 @@ export default function ContactPage() {
                   </li>
 
                   <li>
-                    <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-paper/60">
+                    <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-paper/80">
                       <span className="sssam-diamond scale-75" aria-hidden />
                       Call
                     </p>
@@ -84,7 +87,7 @@ export default function ContactPage() {
                   </li>
 
                   <li>
-                    <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-paper/60">
+                    <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-paper/80">
                       <span className="sssam-diamond scale-75" aria-hidden />
                       Email
                     </p>

@@ -32,13 +32,15 @@ export default function DivisionSection({
     <section id={division.slug} className={`scroll-mt-28 ${shade}`}>
       <div className="mx-auto max-w-[1200px] px-6 py-20 sm:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Carousel */}
-          <Reveal className={reversed ? "lg:order-2" : ""}>
+          {/* Carousel. `min-w-0` lets this grid item shrink to the column on
+              mobile — without it the Swiper forces the column ~2900px wide and
+              breaks the whole page layout. */}
+          <Reveal className={`min-w-0 ${reversed ? "lg:order-2" : ""}`}>
             <DivisionCarousel division={division} />
           </Reveal>
 
           {/* Write-up */}
-          <Reveal delay={0.1} className={reversed ? "lg:order-1" : ""}>
+          <Reveal delay={0.1} className={`min-w-0 ${reversed ? "lg:order-1" : ""}`}>
             <div className="flex items-center gap-4">
               <span className="font-display text-5xl font-medium tabular-nums text-crimson">
                 {division.num}

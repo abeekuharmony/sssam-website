@@ -55,6 +55,9 @@ body {
   background: var(--color-paper);
   color: var(--color-charcoal);
   font-family: var(--font-body);
+  /* Safety net: never allow a stray element to create sideways scroll on
+     mobile (decorative shapes bleed off-screen by design). */
+  overflow-x: hidden;
   /* Guard against decorative image overhangs causing horizontal scroll */
   overflow-x: hidden;
   /* Slightly tighter, more editorial default rhythm */
