@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 /**
  * CREDENTIALS / STATS BAND (Home section 4)
  * -----------------------------------------
- * A rich dark band that states the facts a serious buyer wants: how long
+ * A compact green band stating the facts a serious buyer wants: how long
  * SSSAM has delivered, its breadth, its base, and its registration. The two
  * numeric facts count up as the band scrolls into view.
  *
@@ -32,49 +32,42 @@ const stats = [
   },
   {
     label: "Registration",
-    node: <span className="text-3xl sm:text-4xl">{site.registrationNo}</span>,
+    node: <span className="text-lg sm:text-xl">{site.registrationNo}</span>,
   },
 ];
 
 export default function Stats() {
   return (
-    <section className="bg-premium text-paper">
-      <div className="mx-auto max-w-[1200px] px-6 py-20 sm:py-24">
-        <Reveal>
-          <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-vibrant">
-            <span className="sssam-diamond" aria-hidden />
-            A track record since {site.established}
-          </p>
-          <h2 className="mt-5 max-w-2xl text-balance text-4xl font-semibold sm:text-5xl">
-            Substance behind every division.
-          </h2>
-        </Reveal>
+    <section className="bg-forest text-paper">
+      <div className="mx-auto max-w-[1200px] px-6 py-14 sm:py-16">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          {/* Heading */}
+          <Reveal className="max-w-xs">
+            <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-paper/90">
+              <span className="sssam-diamond" aria-hidden />
+              A track record since {site.established}
+            </p>
+            <h2 className="mt-3 text-balance text-2xl font-semibold sm:text-3xl">
+              Substance behind every division.
+            </h2>
+          </Reveal>
 
-        {/* Stat grid — 2 columns on mobile, 4 across on desktop, with
-            hairline dividers between them for an editorial ledger feel. */}
-        <Reveal delay={0.1}>
-          <dl className="mt-14 grid grid-cols-2 gap-y-10 lg:grid-cols-4">
-            {stats.map((s, i) => (
-              <div
-                key={s.label}
-                className={[
-                  "px-0 sm:px-6",
-                  // Left divider on all but the first item in each row.
-                  i % 2 !== 0 ? "border-l border-paper/15 pl-6" : "",
-                  "lg:border-l lg:border-paper/15 lg:pl-6",
-                  i === 0 ? "lg:border-l-0 lg:pl-0" : "",
-                ].join(" ")}
-              >
-                <dd className="font-display text-5xl font-semibold leading-none sm:text-6xl">
-                  {s.node}
-                </dd>
-                <dt className="mt-3 text-xs uppercase tracking-[0.18em] text-paper/60">
-                  {s.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+          {/* Stats in a compact row */}
+          <Reveal delay={0.1}>
+            <dl className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4 lg:gap-x-10">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dd className="font-display text-3xl font-semibold leading-none sm:text-4xl">
+                    {s.node}
+                  </dd>
+                  <dt className="mt-2 text-xs uppercase tracking-[0.18em] text-paper/70">
+                    {s.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

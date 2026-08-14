@@ -38,13 +38,13 @@ export default function CTA() {
             <div className="flex flex-wrap gap-4 lg:shrink-0">
               <Link
                 href="/contact/"
-                className="rounded-sm bg-paper px-7 py-3.5 text-sm font-semibold text-crimson transition-colors hover:bg-white"
+                className="rounded-sm bg-forest px-7 py-3.5 text-sm font-semibold text-paper transition-[filter] hover:brightness-110"
               >
-                Start a conversation
+                Get a quote
               </Link>
               <Link
                 href="/services/"
-                className="rounded-sm border border-paper/50 px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-crimson"
+                className="rounded-sm bg-ink px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-premium"
               >
                 Explore our services
               </Link>

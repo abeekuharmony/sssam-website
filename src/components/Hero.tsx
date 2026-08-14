@@ -2,8 +2,21 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { EffectFade, Autoplay } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/effect-fade";
 import { LogoEmblem } from "@/components/Logo";
 import { site } from "@/data/site";
+
+// ⚠️ PLACEHOLDER hero photos — add these four images to /public/images/.
+// The hero cross-fades between them automatically.
+const heroImages = [
+  "/images/hero-1.jpg",
+  "/images/hero-2.jpg",
+  "/images/hero-3.jpg",
+  "/images/hero-4.jpg",
+];
 
 /**
  * HOME HERO
@@ -61,15 +74,31 @@ export default function Hero() {
         <span className="absolute right-[30%] bottom-[14%] h-24 w-24 rotate-45 rounded-[22%] bg-vibrant/25" />
       </div>
 
-      {/* Background photo layer (sits above the pattern; when you add a real
-          photo it becomes the hero image).
-          ⚠️ PLACEHOLDER: drop a real photo at /public/images/hero-construction.jpg
-          (a wide, high-quality site/aviation/industrial shot works best). */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/hero-construction.jpg')" }}
-      />
+      {/* Background photo carousel — cross-fades between the hero images and
+          sits above the pattern (which shows through until the photos exist).
+          pointer-events-none so it never blocks the buttons. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <Swiper
+          modules={[EffectFade, Autoplay]}
+          effect="fade"
+          fadeEffect={{ crossFade: true }}
+          loop
+          allowTouchMove={false}
+          autoplay={
+            reduce ? false : { delay: 4500, disableOnInteraction: false }
+          }
+          className="h-full w-full"
+        >
+          {heroImages.map((src) => (
+            <SwiperSlide key={src}>
+              <div
+                className="h-full w-full bg-cover bg-center"
+                style={{ backgroundImage: `url('${src}')` }}
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
       {/* Gradient overlays for text legibility + mood. */}
       <div
         aria-hidden
