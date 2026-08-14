@@ -1,13 +1,13 @@
 /**
- * SSSAM LIMITED — the nine divisions
- * ----------------------------------
+ * SSSAM LIMITED — the eight divisions
+ * -----------------------------------
  * This is the "spine" of the whole website. The homepage showcase, the
  * Services write-ups, the Projects filter, and the Contact form dropdown
  * all read from this single array. Edit a division once here and it updates
  * everywhere.
  *
  * For each division:
- *  - `num`      the big display number 01–09 used in the design
+ *  - `num`      the big display number 01–08 used in the design
  *  - `slug`     used in links + as an image name prefix (keep it url-safe)
  *  - `name`     the official division name
  *  - `tagline`  one confident line for cards/hero
@@ -101,7 +101,7 @@ export const divisions: Division[] = [
     summary:
       "Crop and mixed farming operations that supply markets and our own merchant network with consistent, quality produce.",
     body:
-      "Our farming division runs crop and mixed-farming operations geared to seasonal demand and reliable yields. We invest in land preparation, quality inputs and post-harvest handling so that produce reaches markets — including our own supply and merchant divisions — reliably and at scale.",
+      "Our farming division runs crop and mixed-farming operations geared to seasonal demand and reliable yields. We invest in land preparation, quality inputs and post-harvest handling so that produce reaches markets — including our own supply and trade divisions — reliably and at scale.",
     capabilities: [
       "Crop & mixed farming",
       "Land preparation & inputs",
@@ -115,49 +115,30 @@ export const divisions: Division[] = [
     ],
   },
   {
+    // Merged division: former "General Suppliers" + "General Merchants".
     num: "05",
-    slug: "general-suppliers",
-    name: "General Suppliers",
-    tagline: "The right materials, delivered on schedule.",
+    slug: "general-merchants-suppliers",
+    name: "General Merchants and Suppliers",
+    tagline: "Goods and materials — sourced, supplied and traded.",
     summary:
-      "Procurement and supply of construction materials, equipment and industrial goods to projects and institutions across multiple markets.",
+      "Procurement and supply of construction materials, plant and industrial goods, plus trade in consumer and commercial products — sourced and delivered at home and abroad.",
     body:
-      "We source and supply construction materials, plant, equipment and industrial consumables to contractors, institutions and government projects. With established supplier relationships and our own logistics, we keep sites stocked and schedules on track.",
+      "This division both supplies and trades. On the supply side we source construction materials, plant, equipment and industrial consumables for contractors, institutions and government projects. On the merchant side we trade a broad range of consumer and commercial goods — combining sharp sourcing with our own logistics and a distribution reach that extends across regional and international markets.",
     capabilities: [
-      "Construction materials & consumables",
-      "Plant & equipment supply",
+      "Construction materials, plant & equipment",
+      "Consumer & commercial goods trading",
       "Institutional & government procurement",
-      "Logistics & scheduled delivery",
+      "Wholesale, distribution & logistics",
+      "Sourcing & vendor management",
     ],
     images: [
       "/images/suppliers-1.jpg",
+      "/images/merchants-1.jpg",
       "/images/suppliers-2.jpg",
-      "/images/suppliers-3.jpg",
     ],
   },
   {
     num: "06",
-    slug: "general-merchants",
-    name: "General Merchants",
-    tagline: "Trading goods that keep commerce moving.",
-    summary:
-      "A merchant operation dealing in consumer and commercial goods, connecting quality products with markets at home and abroad.",
-    body:
-      "Our merchant division trades in a broad range of consumer and commercial goods, moving products from source to market efficiently. We combine sharp sourcing with a distribution reach that extends across regional and international markets.",
-    capabilities: [
-      "Consumer & commercial goods trading",
-      "Wholesale & distribution",
-      "Sourcing & vendor management",
-      "Nationwide market reach",
-    ],
-    images: [
-      "/images/merchants-1.jpg",
-      "/images/merchants-2.jpg",
-      "/images/merchants-3.jpg",
-    ],
-  },
-  {
-    num: "07",
     slug: "plumbing",
     name: "Plumbing Works",
     tagline: "Water and waste systems done properly.",
@@ -178,7 +159,7 @@ export const divisions: Division[] = [
     ],
   },
   {
-    num: "08",
+    num: "07",
     slug: "import-export",
     name: "Import & Export of General Goods",
     tagline: "Connecting markets to global trade.",
@@ -199,7 +180,7 @@ export const divisions: Division[] = [
     ],
   },
   {
-    num: "09",
+    num: "08",
     slug: "travel-agency",
     name: "Travel Agency",
     tagline: "Travel, arranged and managed end to end.",

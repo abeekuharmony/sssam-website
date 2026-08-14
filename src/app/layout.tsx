@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "engineering contractors",
     "aviation services",
     "roads and building construction",
-    "general suppliers",
+    "general merchants and suppliers",
     "import export",
   ],
   openGraph: {

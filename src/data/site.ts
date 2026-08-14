@@ -17,7 +17,7 @@ export const site = {
   description:
     "SSSAM Limited is a diversified international group established in 2013, " +
     "delivering construction, engineering, farming, supply, aviation and " +
-    "airport services across borders from our headquarters in Accra.",
+    "travel services across borders from our headquarters in Accra.",
 
   established: 2013,
   registrationNo: "C0002786044",

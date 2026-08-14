@@ -30,7 +30,7 @@ export default function Footer() {
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/70">
               {site.tagline}. A diversified international group delivering across
-              nine disciplines from our headquarters in Accra.
+              eight disciplines from our headquarters in Accra.
             </p>
             <p className="mt-6 text-xs uppercase tracking-[0.2em] text-paper/50">
               Est. {site.established} · Reg. No. {site.registrationNo}

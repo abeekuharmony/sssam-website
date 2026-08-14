@@ -24,7 +24,7 @@ const stats = [
   },
   {
     label: "Operating divisions",
-    node: <CountUp end={9} pad2 />,
+    node: <CountUp end={8} pad2 />,
   },
   {
     label: "Headquarters",

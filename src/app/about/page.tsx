@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "SSSAM Limited is a diversified international group established in 2013, " +
-    "delivering across nine divisions to one standard of excellence from its " +
+    "delivering across eight divisions to one standard of excellence from its " +
     "headquarters in Accra.",
 };
 
@@ -28,7 +28,7 @@ const yearsOfDelivery = new Date().getFullYear() - site.established;
 const mission = [
   "One accountable partner, from first drawing to final handover",
   "The same exacting standard on every site and system",
-  "Nine specialised divisions, coordinated as one",
+  "Eight specialised divisions, coordinated as one",
   "Delivered without borders, since 2013",
 ];
 
@@ -74,7 +74,7 @@ export default function AboutPage() {
                 / <span className="text-crimson">About</span>
               </p>
               <h1 className="mt-4 text-balance text-4xl font-semibold text-ink sm:text-5xl lg:text-6xl">
-                Crafting excellence across nine divisions.
+                Crafting excellence across eight divisions.
               </h1>
               <span
                 className="mt-6 block h-1 w-20 rounded-full brand-rule"
@@ -119,7 +119,7 @@ export default function AboutPage() {
             <dl className="mt-14 grid grid-cols-2 gap-8 sm:grid-cols-4">
               {[
                 { v: <CountUp end={yearsOfDelivery} suffix="+" />, k: "Years of delivery" },
-                { v: <CountUp end={9} pad2 />, k: "Divisions" },
+                { v: <CountUp end={8} pad2 />, k: "Divisions" },
                 { v: <>Accra</>, k: "Headquarters" },
                 { v: <>Global</>, k: "Reach" },
               ].map((s) => (

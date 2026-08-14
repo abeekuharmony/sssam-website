@@ -9,14 +9,14 @@ import CTA from "@/components/CTA";
  * SERVICES PAGE
  * -------------
  * Intro header + 01–09 quick-nav, then a full write-up with a photo carousel
- * for each of the nine divisions (see DivisionSection). All content comes
+ * for each of the eight divisions (see DivisionSection). All content comes
  * from divisions.ts.
  */
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore SSSAM Limited's nine divisions — roads and building, electrical " +
-    "and engineering, farming, supply, trade, plumbing, aviation and airport " +
+    "Explore SSSAM Limited's eight divisions — roads and building, electrical " +
+    "and engineering, farming, supply, trade, plumbing, aviation and travel " +
     "services — delivered to one standard of excellence.",
 };
 
@@ -32,7 +32,7 @@ export default function ServicesPage() {
               What we do
             </p>
             <h1 className="mt-5 text-balance text-4xl font-semibold text-ink sm:text-5xl lg:text-6xl">
-              Nine divisions, one accountable partner.
+              Eight divisions, one accountable partner.
             </h1>
             <span
               className="mt-6 block h-1 w-20 rounded-full brand-rule"

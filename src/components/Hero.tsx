@@ -126,7 +126,7 @@ export default function Hero() {
           variants={rise}
           className="mt-6 max-w-xl text-lg leading-relaxed text-paper/75"
         >
-          Across nine divisions — from construction and engineering to aviation
+          Across eight divisions — from construction and engineering to aviation
           and supply — SSSAM Limited delivers to one standard of excellence.
           Quality services, without borders, since {site.established}.
         </motion.p>
@@ -154,7 +154,7 @@ export default function Hero() {
         >
           {[
             { k: "Established", v: String(site.established) },
-            { k: "Divisions", v: "09" },
+            { k: "Divisions", v: "08" },
             { k: "Headquarters", v: "Accra" },
             { k: "Reg. No.", v: site.registrationNo },
           ].map((item) => (

@@ -65,8 +65,8 @@ export const projects: Project[] = [
   {
     slug: "institutional-supply",
     title: "Institutional Materials Supply",
-    division: "general-suppliers",
-    category: "General Suppliers",
+    division: "general-merchants-suppliers",
+    category: "General Merchants and Suppliers",
     location: "Multi-site — placeholder",
     year: "2024",
     image: "/images/projects/suppliers-1.jpg",
@@ -75,8 +75,8 @@ export const projects: Project[] = [
   {
     slug: "wholesale-distribution",
     title: "Wholesale Distribution Programme",
-    division: "general-merchants",
-    category: "General Merchants",
+    division: "general-merchants-suppliers",
+    category: "General Merchants and Suppliers",
     location: "Accra — placeholder",
     year: "2022",
     image: "/images/projects/merchants-1.jpg",

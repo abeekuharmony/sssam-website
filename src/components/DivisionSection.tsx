@@ -12,8 +12,8 @@ import Reveal from "@/components/Reveal";
  * --------------------------------
  * One full write-up for a division + a Swiper carousel of its operation
  * photos. Layout alternates left/right down the page (zigzag) and the
- * background alternates paper / paper-2 for rhythm — so nine divisions never
- * read as nine identical rows.
+ * background alternates paper / paper-2 for rhythm — so eight divisions never
+ * read as eight identical rows.
  *
  * `index` drives the alternation. The section `id` is the division slug, so
  * links like /services/#aviation scroll here (scroll-mt clears the header).

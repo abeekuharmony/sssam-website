@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 /**
  * OUR DIVISIONS (Home section 2)
  * ------------------------------
- * An EDITORIAL INDEX of the nine divisions — deliberately not a grid of
+ * An EDITORIAL INDEX of the divisions — deliberately not a grid of
  * identical cards. Each division is a full-width row with a large 01–09
  * number; hovering lifts the row and slides an arrow. Rows stagger in on
  * scroll. A slow, subtle marquee sits at the top as a divider.
@@ -64,7 +64,7 @@ export default function Divisions() {
               What we do
             </p>
             <h2 className="mt-5 text-balance text-4xl font-semibold text-ink sm:text-5xl">
-              Nine divisions, one standard of delivery.
+              Eight divisions, one standard of delivery.
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="self-end md:col-span-4 md:col-start-9">
@@ -76,7 +76,7 @@ export default function Divisions() {
           </Reveal>
         </div>
 
-        {/* Editorial index of the nine divisions */}
+        {/* Editorial index of the divisions */}
         <motion.ul
           variants={list}
           initial="hidden"
