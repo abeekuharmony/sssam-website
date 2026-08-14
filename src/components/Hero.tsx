@@ -43,12 +43,31 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-premium text-paper">
-      {/* Background photo layer.
+      {/* Shape-pattern placeholder background (shown until a real hero photo is
+          added). A faint blueprint grid + large brand-coloured diamonds,
+          clustered on the right so they never sit behind the left copy. */}
+      <div aria-hidden className="absolute inset-0">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
+            backgroundSize: "52px 52px",
+          }}
+        />
+        <span className="absolute -right-16 top-[6%] h-80 w-80 rotate-45 rounded-[22%] bg-crimson/30" />
+        <span className="absolute right-[16%] top-[32%] h-44 w-44 rotate-45 rounded-[22%] border-2 border-vibrant/40" />
+        <span className="absolute right-[4%] bottom-[4%] h-64 w-64 rotate-45 rounded-[22%] bg-forest/30" />
+        <span className="absolute right-[30%] bottom-[14%] h-24 w-24 rotate-45 rounded-[22%] bg-vibrant/25" />
+      </div>
+
+      {/* Background photo layer (sits above the pattern; when you add a real
+          photo it becomes the hero image).
           ⚠️ PLACEHOLDER: drop a real photo at /public/images/hero-construction.jpg
           (a wide, high-quality site/aviation/industrial shot works best). */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-cover bg-center opacity-55"
+        className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/images/hero-construction.jpg')" }}
       />
       {/* Gradient overlays for text legibility + mood. */}
@@ -122,7 +141,7 @@ export default function Hero() {
           </Link>
           <Link
             href="/contact/"
-            className="rounded-sm border border-paper/30 px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink"
+            className="rounded-sm bg-forest px-7 py-3.5 text-sm font-semibold text-paper transition-[filter] hover:brightness-110"
           >
             Get in touch
           </Link>

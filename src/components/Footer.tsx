@@ -96,7 +96,7 @@ export default function Footer() {
             </address>
             <Link
               href="/contact/"
-              className="mt-6 inline-flex rounded-sm border border-paper/25 px-4 py-2 text-sm font-medium transition-colors hover:border-paper hover:bg-paper hover:text-ink"
+              className="mt-6 inline-flex rounded-sm bg-forest px-5 py-2.5 text-sm font-semibold text-paper transition-[filter] hover:brightness-110"
             >
               Start a conversation
             </Link>
