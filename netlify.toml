@@ -1,0 +1,13 @@
+# Netlify configuration for the SSSAM static export.
+# The site is a Next.js STATIC EXPORT: `next build` writes plain HTML/CSS/JS
+# to the `out/` folder, and Netlify should serve that folder as-is.
+
+[build]
+  # Build the site.
+  command = "npm run build"
+  # Serve the static export (NOT the default ".next").
+  publish = "out"
+
+[build.environment]
+  # Next.js 16 needs a modern Node version.
+  NODE_VERSION = "20"
