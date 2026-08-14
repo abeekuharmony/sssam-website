@@ -47,7 +47,7 @@ export default function ContactPage() {
           {/* Left — dark info card */}
           <Reveal>
             <div className="space-y-6">
-              <div className="rounded-lg bg-premium p-8 text-paper">
+              <div className="rounded-lg bg-forest p-8 text-paper">
                 <h2 className="text-xl font-semibold">Reach us directly</h2>
 
                 <ul className="mt-6 space-y-6">
@@ -93,7 +93,7 @@ export default function ContactPage() {
                     </p>
                     <a
                       href={`mailto:${site.email}`}
-                      className="mt-2 inline-block text-vibrant transition-opacity hover:opacity-80"
+                      className="mt-2 inline-block text-paper underline decoration-paper/40 underline-offset-4 transition-colors hover:decoration-paper"
                     >
                       {site.email}
                     </a>
