@@ -84,8 +84,10 @@ export default function Hero() {
           fadeEffect={{ crossFade: true }}
           loop
           allowTouchMove={false}
+          // Hold each photo ~7s, and cross-fade slowly (1.6s) so it feels calm.
+          speed={1600}
           autoplay={
-            reduce ? false : { delay: 4500, disableOnInteraction: false }
+            reduce ? false : { delay: 7000, disableOnInteraction: false }
           }
           className="h-full w-full"
         >
@@ -99,14 +101,18 @@ export default function Hero() {
           ))}
         </Swiper>
       </div>
-      {/* Gradient overlays for text legibility + mood. */}
+      {/* Darkening layers so the photos never overpower the text.
+          1) an even scrim over the whole image, then
+          2) a strong left-to-right gradient over the copy, and
+          3) a bottom gradient for the credential strip. */}
+      <div aria-hidden className="absolute inset-0 bg-premium/55" />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-premium via-premium/85 to-premium/30"
+        className="absolute inset-0 bg-gradient-to-r from-premium via-premium/80 to-transparent"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-premium via-transparent to-premium/40"
+        className="absolute inset-0 bg-gradient-to-t from-premium/80 via-transparent to-transparent"
       />
 
       {/* Content */}
