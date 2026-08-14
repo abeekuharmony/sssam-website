@@ -84,9 +84,14 @@ export default function ProjectsGallery() {
               animate={{ opacity: 1, scale: 1 }}
               exit={reduce ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.3, ease: EASE }}
-              className="group relative overflow-hidden rounded-md bg-premium"
+              className="group relative"
             >
-              <div className="relative aspect-[4/5]">
+              {/* Green frame peeking behind the card (matches the About look) */}
+              <div
+                aria-hidden
+                className="absolute -bottom-2 -right-2 h-full w-full rounded-md bg-forest"
+              />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-premium">
                 {/* ⚠️ PLACEHOLDER photo — background layer for graceful fallback */}
                 <div
                   aria-hidden
