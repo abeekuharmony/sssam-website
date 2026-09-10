@@ -2,28 +2,15 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectFade, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/effect-fade";
 import { LogoEmblem } from "@/components/Logo";
 import { site } from "@/data/site";
-
-// ⚠️ PLACEHOLDER hero photos — add these four images to /public/images/.
-// The hero cross-fades between them automatically.
-const heroImages = [
-  "/images/hero-1.jpg",
-  "/images/hero-2.jpg",
-  "/images/hero-3.jpg",
-  "/images/hero-4.jpg",
-];
 
 /**
  * HOME HERO
  * ---------
  * A full-bleed, cinematic, editorial hero. Key ideas:
- *  - Dark premium canvas with a full-bleed project photo behind a gradient
- *    (the gradient keeps the text readable no matter the image).
+ *  - Dark premium canvas with a full-bleed, muted, looping background video
+ *    behind a gradient (the gradient keeps the text readable over it).
  *  - The real SSSAM emblem "assembles" on load: its four pieces converge,
  *    then the copy rises in sequence.
  *  - Fully respects prefers-reduced-motion (nothing moves for those users).
@@ -74,36 +61,33 @@ export default function Hero() {
         <span className="absolute right-[30%] bottom-[14%] h-24 w-24 rotate-45 rounded-[22%] bg-vibrant/25" />
       </div>
 
-      {/* Background photo carousel — cross-fades between the hero images and
-          sits above the pattern (which shows through until the photos exist).
-          pointer-events-none so it never blocks the buttons. */}
+      {/* Background hero video — muted, looping, ~1.2 MB. It sits above the
+          pattern (which shows if the video fails). Reduced-motion users, and
+          the moment before the video loads, get the still poster instead.
+          pointer-events-none so it never blocks the buttons.
+          ⚠️ To swap it, replace /public/videos/hero.mp4 (+ hero-poster.jpg). */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <Swiper
-          modules={[EffectFade, Autoplay]}
-          effect="fade"
-          fadeEffect={{ crossFade: true }}
-          loop
-          allowTouchMove={false}
-          // Hold each photo ~7s, and cross-fade slowly (1.6s) so it feels calm.
-          speed={1600}
-          autoplay={
-            reduce ? false : { delay: 7000, disableOnInteraction: false }
-          }
-          className="h-full w-full"
-        >
-          {heroImages.map((src) => (
-            <SwiperSlide key={src}>
-              <div
-                className="h-full w-full bg-cover bg-center"
-                style={{ backgroundImage: `url('${src}')` }}
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        {reduce ? (
+          <div
+            className="h-full w-full bg-cover bg-center"
+            style={{ backgroundImage: "url('/images/hero-poster.jpg')" }}
+          />
+        ) : (
+          <video
+            className="h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/hero-poster.jpg"
+          >
+            <source src="/videos/hero.mp4" type="video/mp4" />
+          </video>
+        )}
       </div>
-      {/* Darkening layers so the photos never overpower the text.
-          NOTE: Swiper sets z-index:1 on its container, so these MUST sit at
-          z-[2] to render ABOVE the photos (content is z-10, above these).
+      {/* Darkening layers so the video never overpowers the text.
+          They sit at z-[2] — above the video/pattern, below the z-10 content.
           1) an even scrim over the whole image, then
           2) a strong left-to-right gradient over the copy, and
           3) a bottom gradient for the credential strip. */}
